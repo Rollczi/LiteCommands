@@ -4,7 +4,7 @@ import dev.rollczi.litecommands.platform.PlatformSettings;
 
 public class LiteBungeeSettings implements PlatformSettings {
 
-    private boolean nativePermissions = false;
+    private boolean nativePermissions = true;
 
     public LiteBungeeSettings nativePermissions(boolean nativePermissions) {
         this.nativePermissions = nativePermissions;
