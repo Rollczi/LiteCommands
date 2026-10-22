@@ -11,6 +11,7 @@ import dev.rollczi.litecommands.platform.PlatformInvocationListener;
 import dev.rollczi.litecommands.platform.PlatformSuggestionListener;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
+import org.spongepowered.api.Sponge;
 import org.spongepowered.api.command.Command;
 import org.spongepowered.api.command.CommandCause;
 import org.spongepowered.api.command.CommandCompletion;
@@ -23,12 +24,18 @@ import java.util.stream.Collectors;
 
 class SpongeCommand implements Command.Raw {
 
+    private final LiteSpongeSettings settings;
     private final PermissionService permissionService;
     private final CommandRoute<CommandCause> commandRoute;
     private final PlatformInvocationListener<CommandCause> executeHook;
     private final PlatformSuggestionListener<CommandCause> suggestionHook;
 
-    public SpongeCommand(PermissionService permissionService, CommandRoute<CommandCause> commandRoute, PlatformInvocationListener<CommandCause> executeHook, PlatformSuggestionListener<CommandCause> suggestionHook) {
+    public SpongeCommand(LiteSpongeSettings settings,
+                         PermissionService permissionService,
+                         CommandRoute<CommandCause> commandRoute,
+                         PlatformInvocationListener<CommandCause> executeHook,
+                         PlatformSuggestionListener<CommandCause> suggestionHook) {
+        this.settings = settings;
         this.permissionService = permissionService;
         this.commandRoute = commandRoute;
         this.executeHook = executeHook;
@@ -72,7 +79,13 @@ class SpongeCommand implements Command.Raw {
 
     @Override
     public boolean canExecute(CommandCause sender) {
-        return permissionService.isPermitted(new SpongeSender(sender), this.commandRoute);
+        boolean isNative = commandRoute.meta().get(Meta.NATIVE_PERMISSIONS);
+
+        if (isNative || settings.isNativePermissions()) {
+            return permissionService.isPermitted(new SpongeSender(sender), this.commandRoute);
+        }
+
+        return true;
     }
 
     @Override
