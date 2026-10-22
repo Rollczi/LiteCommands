@@ -39,7 +39,7 @@ class MinestomPlatform extends AbstractPlatform<CommandSender, LiteMinestomSetti
 
     @Override
     public PlatformSenderFactory<CommandSender> getSenderFactory() {
-        return commandSender -> createSender(commandSender);
+        return this::createSender;
     }
 
     @Override
