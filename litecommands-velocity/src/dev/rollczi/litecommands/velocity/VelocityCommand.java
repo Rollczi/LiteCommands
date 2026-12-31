@@ -3,14 +3,13 @@ package dev.rollczi.litecommands.velocity;
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.command.SimpleCommand;
 import dev.rollczi.litecommands.argument.parser.input.ParseableInput;
+import dev.rollczi.litecommands.argument.suggester.input.SuggestionInput;
 import dev.rollczi.litecommands.command.CommandRoute;
 import dev.rollczi.litecommands.input.Input;
 import dev.rollczi.litecommands.meta.Meta;
-import dev.rollczi.litecommands.permission.MissingPermissions;
 import dev.rollczi.litecommands.permission.PermissionService;
 import dev.rollczi.litecommands.platform.PlatformInvocationListener;
 import dev.rollczi.litecommands.platform.PlatformSuggestionListener;
-import dev.rollczi.litecommands.argument.suggester.input.SuggestionInput;
 import dev.rollczi.litecommands.util.StringUtil;
 
 import java.util.ArrayList;
@@ -42,9 +41,9 @@ class VelocityCommand implements SimpleCommand {
 
     @Override
     public boolean hasPermission(Invocation invocation) {
-        boolean isNative = commandSection.meta().get(Meta.NATIVE_PERMISSIONS);
+        boolean isNative = commandSection.meta().get(Meta.NATIVE_PERMISSIONS, settings.isNativePermissions());
 
-        if (isNative || settings.isNativePermissions()) {
+        if (isNative) {
             return permissionService.isPermitted(new VelocitySender(invocation.source()), this.commandSection);
         }
 

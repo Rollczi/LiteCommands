@@ -55,9 +55,8 @@ class BungeeCommand extends Command implements TabExecutor {
 
     @Override
     public boolean hasPermission(CommandSender sender) {
-        boolean isNative = commandSection.meta().get(Meta.NATIVE_PERMISSIONS);
-
-        if (isNative || settings.isNativePermissions()) {
+        boolean isNative = commandSection.meta().get(Meta.NATIVE_PERMISSIONS, settings.isNativePermissions());
+        if (isNative) {
             return permissionService.isPermitted(new BungeeSender(sender), this.commandSection);
         }
 

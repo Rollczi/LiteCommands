@@ -11,7 +11,6 @@ import dev.rollczi.litecommands.platform.PlatformInvocationListener;
 import dev.rollczi.litecommands.platform.PlatformSuggestionListener;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
-import org.spongepowered.api.Sponge;
 import org.spongepowered.api.command.Command;
 import org.spongepowered.api.command.CommandCause;
 import org.spongepowered.api.command.CommandCompletion;
@@ -79,9 +78,9 @@ class SpongeCommand implements Command.Raw {
 
     @Override
     public boolean canExecute(CommandCause sender) {
-        boolean isNative = commandRoute.meta().get(Meta.NATIVE_PERMISSIONS);
+        boolean isNative = commandRoute.meta().get(Meta.NATIVE_PERMISSIONS, settings.isNativePermissions());
 
-        if (isNative || settings.isNativePermissions()) {
+        if (isNative) {
             return permissionService.isPermitted(new SpongeSender(sender), this.commandRoute);
         }
 
@@ -91,7 +90,7 @@ class SpongeCommand implements Command.Raw {
     @Override
     public Optional<Component> shortDescription(CommandCause cause) {
         List<Component> description = commandRoute.meta().get(Meta.DESCRIPTION).stream()
-            .map(string -> Component.text(string))
+            .map(Component::text)
             .collect(Collectors.toList());
 
         return Optional.of(Component.join(JoinConfiguration.newlines(), description));
