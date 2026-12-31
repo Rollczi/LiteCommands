@@ -80,6 +80,10 @@ public class FabricCommand<SOURCE> {
     }
 
     private boolean hasAnyPermission(SOURCE source, CommandRoute<SOURCE> route) {
+        if (!settings.isNativePermission()) {
+            return true;
+        }
+
         PlatformSender sender = senderFactory.create(source);
         for (CommandExecutor<SOURCE> child : route.getExecutors()) {
             if (permissionService.isPermitted(sender, child)) {
