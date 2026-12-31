@@ -23,12 +23,18 @@ import java.util.stream.Collectors;
 
 class SpongeCommand implements Command.Raw {
 
+    private final LiteSpongeSettings settings;
     private final PermissionService permissionService;
     private final CommandRoute<CommandCause> commandRoute;
     private final PlatformInvocationListener<CommandCause> executeHook;
     private final PlatformSuggestionListener<CommandCause> suggestionHook;
 
-    public SpongeCommand(PermissionService permissionService, CommandRoute<CommandCause> commandRoute, PlatformInvocationListener<CommandCause> executeHook, PlatformSuggestionListener<CommandCause> suggestionHook) {
+    public SpongeCommand(LiteSpongeSettings settings,
+                         PermissionService permissionService,
+                         CommandRoute<CommandCause> commandRoute,
+                         PlatformInvocationListener<CommandCause> executeHook,
+                         PlatformSuggestionListener<CommandCause> suggestionHook) {
+        this.settings = settings;
         this.permissionService = permissionService;
         this.commandRoute = commandRoute;
         this.executeHook = executeHook;
@@ -72,13 +78,19 @@ class SpongeCommand implements Command.Raw {
 
     @Override
     public boolean canExecute(CommandCause sender) {
-        return permissionService.isPermitted(new SpongeSender(sender), this.commandRoute);
+        boolean isNative = commandRoute.meta().get(Meta.NATIVE_PERMISSIONS, settings.isNativePermissions());
+
+        if (isNative) {
+            return permissionService.isPermitted(new SpongeSender(sender), this.commandRoute);
+        }
+
+        return true;
     }
 
     @Override
     public Optional<Component> shortDescription(CommandCause cause) {
         List<Component> description = commandRoute.meta().get(Meta.DESCRIPTION).stream()
-            .map(string -> Component.text(string))
+            .map(Component::text)
             .collect(Collectors.toList());
 
         return Optional.of(Component.join(JoinConfiguration.newlines(), description));

@@ -30,7 +30,7 @@ public class SpongePlatform extends AbstractSimplePlatform<CommandCause, LiteSpo
 
     @Override
     protected void hook(CommandRoute<CommandCause> commandRoute, PlatformInvocationListener<CommandCause> invocationHook, PlatformSuggestionListener<CommandCause> suggestionHook) {
-        commands.put(commandRoute.getUniqueId(), new SpongeCommand(permissionService, commandRoute, invocationHook, suggestionHook));
+        commands.put(commandRoute.getUniqueId(), new SpongeCommand(settings, permissionService, commandRoute, invocationHook, suggestionHook));
     }
 
     @Override

@@ -4,7 +4,7 @@ import dev.rollczi.litecommands.platform.PlatformSettings;
 
 public class LiteVelocitySettings implements PlatformSettings {
 
-    private boolean nativePermissions = false;
+    private boolean nativePermissions = true;
 
     public LiteVelocitySettings nativePermissions(boolean nativePermissions) {
         this.nativePermissions = nativePermissions;

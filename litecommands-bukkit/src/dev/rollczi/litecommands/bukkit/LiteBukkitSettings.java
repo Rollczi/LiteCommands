@@ -7,7 +7,7 @@ import org.bukkit.Server;
 public class LiteBukkitSettings implements PlatformSettings {
 
     private String fallbackPrefix = "";
-    private boolean nativePermission = false;
+    private boolean nativePermission = true;
     private boolean syncSuggestionWarning = true;
     private Pattern playerNamePattern = Pattern.compile("^[a-zA-Z0-9_]{3,16}$");
     private boolean allowParseUnknownPlayers = false;
